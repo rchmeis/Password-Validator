@@ -7,7 +7,7 @@ using System.Text;
 namespace Password_Validator
 {
     
-    internal class Check()
+    public class Check()
     {
         public static char[] UppercaseArray { get; set; }
         public static char[] LowercaseArray { get; set; }
@@ -18,24 +18,18 @@ namespace Password_Validator
         {
             UppercaseArray = new char[] { 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z' };
             LowercaseArray = new char[] { 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z' };
-            NumbersArray = new char[] { '1', '2', '3', '4', '5', '6', '7', '8', '9' };
+            NumbersArray = new char[] { '0','1', '2', '3', '4', '5', '6', '7', '8', '9' };
             SymbolsArray = new char[] { '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '_', '=', '+', '[', ']', '{', '}', ';', ':', ',', '.', '<', '>', '/', '?', '|' };
         
         }
         
-
-
-        public static bool Length(string input)         //checking the length of the pw
+        public static bool Length(string input)         //checks password length
             { 
-                bool length = false;
-                if(input.Length >= 12 && input.Length <=64)
-                    {
-                        length = true;                
-                    }
+                bool length = input.Length > 12 && input.Length < 65; 
                 return length;
         }
 
-        public static bool Uppercase(string input)      //Checking uppercase letters
+        public static bool Uppercase(string input)      //Checks for uppercase letters
         {
             bool uppercase = false;
             foreach (char c in input)
@@ -51,7 +45,7 @@ namespace Password_Validator
             return uppercase;
         }
 
-        public static bool Lowercase(string input)  //checking lowercase letters
+        public static bool Lowercase(string input)  //checks for lowercase letters
         {
             bool lowercase = false;
             foreach (char c in input)
@@ -67,7 +61,7 @@ namespace Password_Validator
             return lowercase;
         }
 
-        public static bool Numbers(string input)        //checking numbers
+        public static bool Numbers(string input)        //checks for numbers
         {
             bool numbers = false;
             foreach(char c in input)
@@ -83,7 +77,7 @@ namespace Password_Validator
             return numbers;
         }
 
-        public static bool Symbols(string input)        //checking symbols
+        public static bool Symbols(string input)        //checks for symbols
         {
             bool symbols = false;
             foreach(char c in input)
@@ -98,7 +92,41 @@ namespace Password_Validator
             }
             return symbols;
         }
+        public static bool Identical4(string input)
+        {
+            bool fourIdentical = false;
+            for (int i = 0; i < input.Length - 3; i++)
+            {
+                if (input[i] == input[i + 1] && input[i] == input[i + 2] && input[i] == input[i + 3])
+                {
+                    fourIdentical = true;
+                    break;
+                }
+            }
+            return fourIdentical;
+        }
+        public static bool Consecutive4(string input)
+        {
+            bool consecutive4 = false;
+            for (int i = 0; i < input.Length - 3; i++)
+            {
+                if ((input[i + 1] == input[i] + 1) &&
+                    (input[i + 2] == input[i] + 2) &&
+                    (input[i + 3] == input[i] + 3))
+                {
+                    consecutive4 = true;
+                    break;
+                }
+                if ((input[i + 3] == input[i + 2] - 1) &&
+                    input[i + 2] == input[i + 1] - 1 &&
+                    input[i + 1] == input[i] - 1)
+                {
+                    consecutive4 = true;
+                    break;
+                }
+            }
+            return consecutive4;
 
-
+        }
     }
 }
